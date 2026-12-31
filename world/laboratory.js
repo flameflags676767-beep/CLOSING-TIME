@@ -1,0 +1,1 @@
+import * as THREE from 'three';export class Laboratory{constructor(m){for(let i=0;i<3;i++){const pod=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,2.5,16),new THREE.MeshPhysicalMaterial({color:0x72b8c0,transmission:.55,roughness:.1,transparent:true,opacity:.45}));pod.position.set(-8+i*8,1.25,-26);m.scene.add(pod);}}}
