@@ -5,6 +5,6 @@ export class Lobby{
  onUpdate(f){this.listeners.push(f);}emit(s){this.listeners.forEach(f=>f(s));}
  request(event,data={}){return new Promise((resolve,reject)=>this.socket.timeout(8000).emit(event,data,(err,r)=>{if(err)return reject(new Error('서버 응답 시간 초과 · 연결 상태를 확인하세요.'));if(!r?.ok)return reject(new Error(r?.error||'요청 실패'));resolve(r);}));}
  create(name){return this.request('room:create',{name});}join(code,name){if(!code)return Promise.reject(new Error('방 번호를 입력하세요.'));return this.request('room:join',{code,name});}start(){return this.request('room:start',{});}
- sendPosition(position,yaw,pitch=0){this.socket.emit('player:move',{position,yaw,pitch});}damageMonster(id,damage){this.socket.emit('monster:damage',{id,damage});}playerDown(){this.socket.emit('player:down');}activateCheckpoint(i){this.socket.emit('checkpoint:activate',i);}
+ sendPosition(position,yaw,pitch=0){this.socket.emit('player:move',{position,yaw,pitch});}damageMonster(id,damage){this.socket.emit('monster:damage',{id,damage});}activateBoss(){this.socket.emit('boss:activate');}damageBoss(damage){this.socket.emit('boss:damage',{damage});}playerDown(){this.socket.emit('player:down');}activateCheckpoint(i){this.socket.emit('checkpoint:activate',i);}
  onCheckpoint(f){this.checkpoint=f;}onEvent(f){this.eventListeners.push(f);}onRemote(f){this.remote=f;}onLife(f){this.life=f;}disconnect(){this.socket.disconnect();}
 }
