@@ -1,1 +1,27 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080b10"><title>CLOSING TIME: AFTER HOURS</title></head><body><div id="menu"><small>GRAND VANTOR · AFTER HOURS</small><h1>CLOSING TIME</h1><p>영업이 종료되었습니다. 직원들은 각자의 위치에서 대기해 주십시오.</p><input id="playerName" value="SURVIVOR" maxlength="16" aria-label="플레이어 이름"><button id="createRoom">방 만들기</button><input id="roomCode" placeholder="방 번호" maxlength="6" aria-label="방 번호"><button id="joinRoom">방 참가</button><p id="lobbyStatus">2인 협동 생존 모드</p><button id="startGame" disabled>게임 시작</button><p>WASD 이동 · 마우스 시점 · Shift 달리기 · E 상호작용 · F 손전등 · 좌클릭 사격 · R 재장전</p></div><div id="hud" hidden><header>GRAND VANTOR <span id="objective">정문을 조사하세요</span></header><aside><span id="hp">체력 100</span> · <span id="stamina">스태미나 100</span> · <span id="ammo">30 / 150</span> · <span id="battery">배터리 100%</span></aside><div id="prompt"></div><div id="toast"></div><div id="spectateBanner" hidden>관전 중 · 팀원이 생존하면 가까운 위치에서 자동 부활합니다.</div><div id="scareFlash"></div><div id="boss" hidden>THE MANAGER <span id="bossHealth">100%</span></div><div id="crosshair">+</div></div><script type="module" src="/src/main.js"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d12"><meta name="description" content="CLOSING TIME: AFTER HOURS — GRAND VANTOR 생존 공포"><title>CLOSING TIME: AFTER HOURS</title></head>
+<body>
+<div id="menu" class="menu-screen">
+ <div class="menu-atmosphere" aria-hidden="true"><div class="mall-light light-one"></div><div class="mall-light light-two"></div><div class="mall-sign">GRAND<br><b>VANTOR</b></div><div class="mall-columns"></div><div class="mall-floor"></div><div class="menu-grain"></div></div>
+ <header class="menu-topbar"><a class="studio-mark" href="#" aria-label="Grand Vantor">GV<span> / </span>STUDIOS</a><div class="topbar-right"><span class="live-dot"></span> AFTER HOURS INCIDENT <i>BUILD 0.5</i></div></header>
+ <main class="menu-layout">
+  <section class="hero-copy"><div class="eyebrow"><span>2039 · GRAND VANTOR MALL</span><span class="eyebrow-line"></span><span>INCIDENT REPORT 09-17</span></div><h1>CLOSING<br><em>TIME</em></h1><div class="subtitle">AFTER <strong>HOURS</strong></div><p class="hero-description">영업은 종료되었습니다.<br>그런데 아직, 모두가 집으로 돌아간 것은 아닙니다.</p><div class="hero-meta"><div><small>LOCATION</small><b>GRAND VANTOR</b></div><div><small>THREAT LEVEL</small><b class="danger">UNKNOWN</b></div><div><small>STATUS</small><b>LOCKDOWN</b></div></div></section>
+  <section class="launch-panel" aria-label="게임 시작 메뉴">
+   <div class="panel-heading"><div><span class="panel-kicker">SURVIVOR ACCESS TERMINAL</span><h2>작전을 선택하세요</h2></div><span class="terminal-icon">＋</span></div>
+   <label class="field-label" for="playerName">CALLSIGN <small>플레이어 이름</small></label><input id="playerName" class="name-input" value="SURVIVOR" maxlength="16" autocomplete="off" aria-label="플레이어 이름">
+   <div class="mode-label">GAME MODE <span>SELECT ONE</span></div>
+   <div class="mode-grid">
+    <button class="mode-card selected" data-mode="solo" aria-pressed="true"><span class="mode-index">01 / SOLO</span><span class="mode-symbol">◉</span><strong>싱글 플레이</strong><small>혼자서 쇼핑몰의 진실을 밝혀내세요.</small><span class="mode-tag">OFFLINE READY</span></button>
+    <button class="mode-card" data-mode="coop" aria-pressed="false"><span class="mode-index">02 / CO-OP</span><span class="mode-symbol">◉ ◉</span><strong>2인 협동 플레이</strong><small>친구와 방 번호로 접속해 생존하세요.</small><span class="mode-tag">2 PLAYERS</span></button>
+   </div>
+   <div id="coopPanel" class="coop-panel" hidden><div class="room-actions"><button id="createRoom" class="secondary-button">＋ 방 만들기</button><div class="room-join"><input id="roomCode" maxlength="6" placeholder="ROOM CODE" aria-label="방 번호"><button id="joinRoom" class="secondary-button">참가</button></div></div><p class="room-note">방을 만든 뒤 6자리 코드를 친구에게 공유하세요. 두 명이 모이면 방장이 시작할 수 있습니다.</p></div>
+   <button id="startGame" class="start-button">쇼핑몰 진입 <span>→</span></button><p id="lobbyStatus" class="lobby-status" aria-live="polite">싱글 플레이 · 서버 연결 없이 바로 시작할 수 있습니다.</p>
+   <div class="panel-footer"><span><i></i> SYSTEM READY</span><span>SESSION: PRIVATE</span></div>
+  </section>
+ </main>
+ <footer class="menu-footer"><div class="warning"><span>!</span><p><b>안전 안내 방송</b><br>비상 셔터가 내려갔습니다. 안내 데스크의 지시를 기다리십시오.</p></div><div class="controls-preview"><span>WASD <small>이동</small></span><span>MOUSE <small>시점</small></span><span>SHIFT <small>달리기</small></span><span>F <small>손전등</small></span></div><div class="footer-right">A SURVIVAL HORROR EXPERIENCE<br>© GRAND VANTOR STUDIOS</div></footer>
+</div>
+<div id="hud" hidden><header>GRAND VANTOR <span id="objective">정문을 조사하세요</span></header><aside><span id="hp">체력 100</span> · <span id="stamina">스태미나 100</span> · <span id="ammo">30 / 150</span> · <span id="battery">배터리 100%</span></aside><div id="prompt"></div><div id="toast"></div><div id="spectateBanner" hidden>관전 중 · 팀원이 생존하면 가까운 위치에서 자동 부활합니다.</div><div id="scareFlash"></div><div id="boss" hidden>THE MANAGER <span id="bossHealth">100%</span></div><div id="crosshair">+</div></div>
+<script type="module" src="/src/main.js"></script>
+</body></html>

@@ -1,48 +1,41 @@
 # CLOSING TIME: AFTER HOURS
 
-Three.js / Vite browser game client with a Node.js / Socket.IO two-player cooperative server.
-
-## Requirements
-- Node.js 20+
-- npm 10+
+A Three.js / Vite survival-horror game with offline solo play and optional two-player Socket.IO co-op.
 
 ## Run locally
-Terminal 1:
+Node.js 20+ is recommended.
+
 ```bash
 npm install
-npm run server
-```
-Terminal 2:
-```bash
 npm run dev
 ```
-Open `http://localhost:5173` in two browser windows. Create a room in the first window, share its six-character code, join from the second window, and let the host start the session.
 
-## Build and tests
+For online co-op, start the multiplayer server in a second terminal:
+
+```bash
+npm run server
+```
+
+Open `http://localhost:5173`.
+
+## Game modes
+- **Solo:** launches immediately without creating a Socket.IO connection. Solo checkpoints, local jumpscares, local monster damage and local downed recovery work without the multiplayer server.
+- **2-player co-op:** choose Co-op, create a room and share its six-character code. Your friend enters the code; once both players are in the room, the host can start the session.
+
+For public co-op, deploy the Node server and set `VITE_SERVER_URL` to its public Socket.IO URL before building. Set `CLIENT_ORIGIN` on the server to the deployed client origin.
+
+## Controls
+WASD move · Mouse look · Shift sprint · E interact · F flashlight · Left mouse fire · R reload.
+
+## Visual menu update
+The start screen now has a cinematic GRAND VANTOR incident-report layout, responsive mode cards, survivor callsign, distinct solo/co-op panels, lobby status and control legend. The mall/building atmosphere is drawn with CSS layers and does not require an external image asset.
+
+## Tests and build
 ```bash
 npm test
 npm run build
 ```
-A GitHub Actions workflow runs tests and a production Vite build on pushes and pull requests to `main`.
+GitHub Actions runs automated game-state, multiplayer integration, solo-session and production-build checks.
 
-## Multiplayer life cycle
-- The server tracks each player's last position and alive/downed state.
-- A downed player spectates the living teammate from a third-person follow camera.
-- When a teammate is still alive, the downed player automatically respawns after 10 seconds, offset a short distance from that teammate.
-- If both players are downed, the server waits 3.2 seconds and respawns both at the latest shared checkpoint.
-- Checkpoint progress and room-wide jumpscare triggers are managed by the Socket.IO server.
-
-## Rendering
-- Three.js ACES tone mapping and PCF soft shadows.
-- Physical materials for glass and wet surfaces.
-- A planar-reflection Water shader with a generated normal map for puddle water.
-- Store-zone jumpscares are triggered once per zone per game session and synchronized to both clients.
-
-## Controls
-WASD move · mouse look · Shift sprint · E interact · F flashlight · left mouse fire · R reload.
-
-## Current status and limitations
-This is an actively developed playable foundation, not a finished commercial game. The build/test workflow provides a reproducible browser bundle check, but a successful CI build and two-machine latency test must be observed on GitHub Actions and a deployed server before claiming full verification. The remote player is rendered as a procedural humanoid proxy. Monster AI and damage remain only partially server-authoritative; full hit validation, complete animation sets, advanced account persistence, mobile controls, all eight finished mall zones, and polished boss/endings remain future work. The Water shader provides a real planar reflection pass for its water surface; it is not a general-purpose screen-space reflection solution for every floor and window.
-
-## Public multiplayer deployment
-Deploy the Node server and set `VITE_SERVER_URL` to its public Socket.IO URL before running the client build. Configure `CLIENT_ORIGIN` and `PORT` on the server. HTTPS hosting should be used for public play.
+## Current implementation status
+This is a developing playable foundation, not a finished commercial release. The current game has procedural mall geometry, a first-person rifle, a basic monster AI loop, room-code co-op, remote humanoid proxies, checkpoint/revive flow, a synchronized jumpscare trigger, and a planar Water shader. Final high-detail scanned models, complete eight-zone level art, full character animation, fully server-authoritative AI/combat, full boss/endings, inventory/shop presentation, mobile touch controls, persistent accounts and real-world two-device latency verification remain further work.
