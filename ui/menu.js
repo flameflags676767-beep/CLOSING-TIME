@@ -1,0 +1,1 @@
+export function showMenu(){document.querySelector('#menu').hidden=false;document.querySelector('#hud').hidden=true;}

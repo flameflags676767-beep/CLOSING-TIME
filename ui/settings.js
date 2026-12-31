@@ -1,0 +1,1 @@
+export const SETTINGS={quality:'high',sensitivity:.002,masterVolume:.8,subtitles:true};export function setQuality(q){SETTINGS.quality=q;}

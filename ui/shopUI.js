@@ -1,0 +1,1 @@
+import {SHOP_ITEMS,buy} from '../src/shop.js';export function openShop(inv){const text=SHOP_ITEMS.map(i=>i.id+' · '+i.name+' '+i.price+' CR').join('\n');const id=prompt('SURVIVOR SHOP\n'+text+'\n아이템 ID 입력');if(id&&buy(inv,id))alert('구매 완료');else if(id)alert('크레딧 또는 인벤토리 공간 부족');}

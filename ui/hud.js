@@ -1,0 +1,1 @@
+export function setObjective(text){const e=document.querySelector('#objective');if(e)e.textContent=text;}export function showBoss(v){document.querySelector('#boss').hidden=!v;}

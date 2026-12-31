@@ -1,0 +1,1 @@
+export function renderLobby(code,count){const e=document.querySelector('#lobbyStatus');if(e)e.textContent='방 번호 '+code+' · '+count+'/2명';}
