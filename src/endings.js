@@ -1,1 +1,0 @@
-export function resolveEnding({records=0,facilityDisabled=false,escaped=false,secret=false}){if(secret&&records>=5)return'SECRET END';if(escaped&&records>=5&&facilityDisabled)return'TRUE END';if(escaped)return'NORMAL END';return'BAD END';}
