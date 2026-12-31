@@ -1,0 +1,1 @@
+export const SHOP_ITEMS=[{id:'battery',name:'배터리 팩',price:35},{id:'medkit',name:'응급 키트',price:70},{id:'detector',name:'소음 감지기',price:110},{id:'backpack',name:'탐색 가방',price:150},{id:'skin_amber',name:'앰버 생존복',price:220}];export function buy(inv,id){const x=SHOP_ITEMS.find(i=>i.id===id);if(!x||inv.credits<x.price)return false;inv.credits-=x.price;return inv.add(id);}
