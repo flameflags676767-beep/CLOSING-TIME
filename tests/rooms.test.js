@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {RoomManager} from '../server/rooms.js';
+test('room codes allow exactly two distinct players and transfer host on leave',()=>{const r=new RoomManager(),room=r.create('a','A');assert.equal(room.players.length,1);const joined=r.join('b',room.code,'B');assert.equal(joined.ok,true);assert.equal(joined.room.players.length,2);assert.equal(r.join('c',room.code,'C').ok,false);const left=r.leave('a');assert.equal(left.host,'b');assert.equal(left.players.length,1);});
