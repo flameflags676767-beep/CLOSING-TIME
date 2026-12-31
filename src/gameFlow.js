@@ -1,0 +1,16 @@
+import {resolveEnding} from './endings.js';
+export class GameFlow{
+ constructor(game){this.game=game;this.records=new Set();this.credits=0;this.facilityDisabled=false;this.bossDefeated=false;this.escaped=false;this.rewarded=new Set();this.bindShop();this.updateObjective();this.refreshShop();}
+ updateObjective(){const e=document.querySelector('#objective');if(e)e.textContent=this.escaped?'탈출 완료':this.bossDefeated?'정문 탈출 장치를 작동시키세요':!this.facilityDisabled?(this.records.size<3?'사고 기록을 찾으세요 ('+this.records.size+'/5)':'연구실 시설 제어 장치를 해제하세요'):'관리자 THE MANAGER를 격퇴하세요';}
+ collectRecord(i){if(this.records.has(i))return false;this.records.add(i);this.credits+=25;this.refreshShop();this.updateObjective();this.game.notify('사고 기록 확보 · 크레딧 +25 ('+this.records.size+'/5)');return true;}
+ disableFacility(){if(this.facilityDisabled)return false;if(this.records.size<3){this.game.notify('사고 기록 3개가 필요합니다.');return false;}this.facilityDisabled=true;this.updateObjective();this.game.notify('시설 보안 해제 · 관리자 구역 개방');return true;}
+ canStartBoss(){if(!this.facilityDisabled){this.game.notify('먼저 시설 제어 장치를 해제하세요.');return false;}this.game.boss.activate();return true;}
+ monsterDefeated(id){if(this.rewarded.has(id))return;this.rewarded.add(id);this.credits+=20;this.refreshShop();this.game.notify(id+' 격퇴 · 크레딧 +20');}
+ bossDefeatedNow(){this.bossDefeated=true;this.updateObjective();this.game.notify('관리자 격퇴 완료 · 정문으로 이동하세요.');}
+ openShop(){const p=document.querySelector('#shopPanel');if(p){p.hidden=false;this.refreshShop();}}
+ closeShop(){const p=document.querySelector('#shopPanel');if(p)p.hidden=true;}
+ bindShop(){document.querySelector('#shopClose')?.addEventListener('click',()=>this.closeShop());document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>this.buy(b.dataset.buy)));}
+ buy(id){const items={medkit:{price:45,label:'응급 키트'},battery:{price:30,label:'배터리 팩'},ammo:{price:55,label:'탄약 보급'}};const item=items[id];if(!item||this.credits<item.price){this.game.notify('크레딧이 부족합니다.');return false;}const p=this.game.player;if(id==='medkit'&&p.hp>=100||id==='battery'&&p.battery>=100){this.game.notify('보급이 필요하지 않습니다.');return false;}this.credits-=item.price;if(id==='medkit')p.hp=Math.min(100,p.hp+55);if(id==='battery')p.battery=Math.min(100,p.battery+60);if(id==='ammo')p.reserve=Math.min(300,p.reserve+60);this.refreshShop();this.game.notify(item.label+' 구매 완료');return true;}
+ refreshShop(){const e=document.querySelector('#shopCredits');if(e)e.textContent='CREDITS '+this.credits;document.querySelectorAll('[data-buy]').forEach(b=>b.disabled=this.credits<({medkit:45,battery:30,ammo:55}[b.dataset.buy]||999));}
+ escape(){if(!this.bossDefeated){this.game.notify('관리자를 먼저 격퇴해야 합니다.');return false;}this.escaped=true;const ending=resolveEnding({records:this.records.size,facilityDisabled:this.facilityDisabled,escaped:true});const p=document.querySelector('#endingPanel');const h=document.querySelector('#endingTitle');const d=document.querySelector('#endingDetail');if(h)h.textContent=ending;if(d)d.textContent=ending==='TRUE END'?'모든 사고 기록을 회수하고 연구 시설을 정지시켰습니다. 진실이 세상에 공개됩니다.':'쇼핑몰에서 탈출했습니다. 일부 기록은 여전히 어둠 속에 남아 있습니다.';if(p)p.hidden=false;this.updateObjective();return ending;}
+}
