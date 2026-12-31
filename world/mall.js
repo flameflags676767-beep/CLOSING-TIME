@@ -1,0 +1,9 @@
+import * as THREE from 'three';
+import {Stores} from './stores.js';
+import {Parking} from './parking.js';
+import {Laboratory} from './laboratory.js';
+export class Mall {
+ constructor(scene){this.scene=scene;this.interactables=[];this.checkpoints=[[0,8],[0,-14],[18,-14],[-18,-20],[0,-27]];this.build();new Stores(this);new Parking(this);new Laboratory(this);}
+ box(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;this.scene.add(m);return m;}
+ build(){const floor=new THREE.MeshStandardMaterial({color:0x555d62,metalness:.2,roughness:.22}),wall=new THREE.MeshStandardMaterial({color:0x252c31,roughness:.8}),glass=new THREE.MeshPhysicalMaterial({color:0x9bb8c2,roughness:.08,transmission:.35,transparent:true,opacity:.35});this.box(60,.5,60,0,-.3,0,floor);for(const x of [-30,30])this.box(.5,10,60,x,5,0,wall);for(const z of [-30,30])this.box(60,10,.5,0,5,z,wall);this.box(60,.25,60,0,10,0,wall);for(let x=-24;x<=24;x+=12)this.box(.18,4,.18,x,2,-8,glass);const water=new THREE.Mesh(new THREE.PlaneGeometry(9,5),new THREE.MeshPhysicalMaterial({color:0x52717d,metalness:.65,roughness:.08,transparent:true,opacity:.72}));water.rotation.x=-Math.PI/2;water.position.set(-8,.015,3);this.scene.add(water);const shop=this.box(2,2.4,1,0,1.2,25,new THREE.MeshStandardMaterial({color:0x9b3939,emissive:0x250707}));shop.userData.action='shop';this.interactables.push(shop);this.checkpoints.forEach((p,i)=>{const b=this.box(.65,1.4,.65,p[0],.7,p[1],new THREE.MeshStandardMaterial({color:0x35c8bd,emissive:0x075b56}));b.userData={action:'checkpoint',index:i};this.interactables.push(b);});const boss=this.box(1,2,1,0,1,-24,new THREE.MeshStandardMaterial({color:0x8e2029,emissive:0x310006}));boss.userData.action='boss';this.interactables.push(boss);}
+}
