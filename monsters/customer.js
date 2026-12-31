@@ -1,0 +1,1 @@
+export const CUSTOMER={id:'THE CUSTOMER',health:1800,phases:[{threshold:1,pattern:'stalk'},{threshold:.65,pattern:'rush'},{threshold:.3,pattern:'blackout'}]};

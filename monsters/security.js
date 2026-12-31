@@ -1,0 +1,1 @@
+export const SECURITY={id:'THE SECURITY',health:220,states:['PATROL','INVESTIGATE','CHASE','RETURN'],traits:{usesCCTV:true,zone:'parking'}};

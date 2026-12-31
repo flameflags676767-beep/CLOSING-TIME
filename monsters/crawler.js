@@ -1,0 +1,1 @@
+export const CRAWLER={id:'THE CRAWLER',health:140,states:['CEILING','LISTEN','CHASE','HIDE'],traits:{hearsRunning:true,zone:'foodcourt'}};

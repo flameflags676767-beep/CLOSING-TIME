@@ -1,0 +1,1 @@
+export const MANNEQUIN={id:'THE MANNEQUIN',health:100,states:['IDLE','WATCH','CHASE','SEARCH'],traits:{movesWhenUnseen:true,zone:'clothing'}};

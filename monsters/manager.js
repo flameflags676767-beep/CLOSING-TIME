@@ -1,0 +1,1 @@
+export const MANAGER={id:'THE MANAGER',health:3200,phases:[{threshold:1,pattern:'containment'},{threshold:.66,pattern:'specimen'},{threshold:.33,pattern:'escape-sequence'}]};
