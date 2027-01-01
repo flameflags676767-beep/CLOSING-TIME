@@ -35,16 +35,17 @@ export class Laboratory {
     for (let i = 0; i < 3; i++) {
       const pod = new THREE.Group();
       const x = -8 + i * 8;
-      this.add(new THREE.CylinderGeometry(0.76, 0.76, 2.5, 24, 1, true), glass, [x, 1.52, -25], pod);
-      this.add(new THREE.CylinderGeometry(0.82, 0.82, 0.12, 24), steel, [x, 0.28, -25], pod);
-      this.add(new THREE.CylinderGeometry(0.82, 0.82, 0.12, 24), steel, [x, 2.76, -25], pod);
-      this.add(new THREE.TorusGeometry(0.79, 0.055, 8, 32), warning, [x, 0.39, -25], pod);
+      this.add(new THREE.CylinderGeometry(0.76, 0.76, 2.5, 24, 1, true), glass, [0, 1.52, 0], pod);
+      this.add(new THREE.CylinderGeometry(0.82, 0.82, 0.12, 24), steel, [0, 0.28, 0], pod);
+      this.add(new THREE.CylinderGeometry(0.82, 0.82, 0.12, 24), steel, [0, 2.76, 0], pod);
+      this.add(new THREE.TorusGeometry(0.79, 0.055, 8, 32), warning, [0, 0.39, 0], pod);
       const specimen = new THREE.Group();
       const bodyMat = new THREE.MeshStandardMaterial({ color: 0x42575b, roughness: 0.9 });
       this.add(new THREE.CapsuleGeometry(0.22, 0.72, 5, 10), bodyMat, [0, 1.38, 0], specimen);
       this.add(new THREE.SphereGeometry(0.19, 16, 12), bodyMat, [0, 1.98, 0], specimen);
-      specimen.position.set(x, 0, -25);
+      specimen.position.set(0, 0, 0);
       pod.add(specimen);
+      pod.position.set(x, 0, -25);
       this.group.add(pod);
       const glow = new THREE.PointLight(i === 1 ? 0xb84b47 : 0x54aab4, 2.2, 5, 2);
       glow.position.set(x, 1.6, -24.2);
