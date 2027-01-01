@@ -152,7 +152,7 @@ export class MonsterAI {
       if (monster.dead) continue;
       const time = performance.now() * 0.006 + monster.phase;
       monster.legs.forEach((limb, index) => {
-        limb.rotation.x += Math.sin(time + index * Math.PI) * 0.002;
+        limb.rotation.x = Math.sin(time + index * Math.PI) * 0.46;
       });
       monster.arms.forEach((limb, index) => {
         limb.rotation.x = Math.sin(time + index * Math.PI + Math.PI) * 0.22;
