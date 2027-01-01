@@ -173,7 +173,7 @@ export class Atrium {
     this.elapsed += dt;
     for (const step of this.steps) {
       const lane = step.lane;
-      const t = (step.phase + this.elapsed * 0.16 * lane.direction + 1) % 1;
+      const t = ((step.phase + this.elapsed * 0.16 * lane.direction) % 1 + 1) % 1;
       step.mesh.position.set(lane.x, 0.2 + t * this.floorHeight, 3.0 - t * 10.2);
     }
 
@@ -181,6 +181,11 @@ export class Atrium {
       const direction = Math.sign(this.elevatorTargetY - this.elevatorY);
       this.elevatorY += direction * Math.min(Math.abs(this.elevatorTargetY - this.elevatorY), dt * 2.8);
       this.cabin.position.y = this.elevatorY;
+    }
+
+    if (this.ride?.player?.downed) {
+      this.ride.player.inElevator = false;
+      this.ride = null;
     }
 
     if (this.ride) {
