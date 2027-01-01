@@ -120,7 +120,8 @@ export function createGameServer({
       const floor = Number(data?.floor);
       if (!player?.alive || ![0, 1].includes(floor)) return;
       const nearElevator = Math.hypot(player.position[0] - 23.5, player.position[2]) < 5.5;
-      const floorMatches = Math.abs(player.position[1] - (floor * 5.2)) < 1.8;
+      const sourceFloor = 1 - floor;
+      const floorMatches = Math.abs(player.position[1] - (sourceFloor * 5.2)) < 1.8;
       if (!nearElevator || !floorMatches) return;
       io.to(room.code).emit("game:event", {
         type: "elevator:state",
