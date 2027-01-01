@@ -168,7 +168,7 @@ export class GameState {
         player.position = [
           checkpoint[0] + (index ? 1.8 : -1.8),
           checkpoint[1],
-          checkpoint[2] + 2
+          checkpoint[2]
         ];
       });
       this.wipeAt = 0;
