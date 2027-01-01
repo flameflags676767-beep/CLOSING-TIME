@@ -1,8 +1,101 @@
-export class TouchControls{
- constructor(g){this.g=g;this.root=document.querySelector('#touchControls');this.pad=document.querySelector('#movePad');this.knob=document.querySelector('#moveKnob');this.look=document.querySelector('#lookZone');if(!this.root||!this.pad)return;this.root.hidden=false;this.bindMove();this.bindLook();this.bindButton('#touchFire',()=>g.player.shoot());this.bindButton('#touchReload',()=>g.player.reload());this.bindButton('#touchLight',()=>g.player.toggleLight());this.bindHold('#touchRun','ShiftLeft');}
- bindMove(){let id=null;this.pad.addEventListener('pointerdown',e=>{id=e.pointerId;this.pad.setPointerCapture(id);this.move(e);});this.pad.addEventListener('pointermove',e=>{if(e.pointerId===id)this.move(e);});const end=e=>{if(e.pointerId!==id)return;id=null;for(const k of ['KeyW','KeyA','KeyS','KeyD'])this.g.keys[k]=false;this.knob.style.transform='translate(-50%,-50%)';};this.pad.addEventListener('pointerup',end);this.pad.addEventListener('pointercancel',end);}
- move(e){const r=this.pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),limit=r.width*.34,len=Math.hypot(dx,dy)||1,x=dx/len*Math.min(limit,len),y=dy/len*Math.min(limit,len),nx=x/limit,ny=y/limit;this.knob.style.transform='translate(calc(-50% + '+x+'px),calc(-50% + '+y+'px))';this.g.keys.KeyW=ny<-.22;this.g.keys.KeyS=ny>.22;this.g.keys.KeyA=nx<-.22;this.g.keys.KeyD=nx>.22;}
- bindLook(){let id=null,x=0,y=0;this.look?.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.target.closest('#movePad'))return;id=e.pointerId;x=e.clientX;y=e.clientY;this.look.setPointerCapture(id);});this.look?.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;this.g.player.yaw-=(e.clientX-x)*.006;this.g.player.pitch=Math.max(-1.35,Math.min(1.35,this.g.player.pitch-(e.clientY-y)*.006));x=e.clientX;y=e.clientY;});const end=e=>{if(e.pointerId===id)id=null;};this.look?.addEventListener('pointerup',end);this.look?.addEventListener('pointercancel',end);}
- bindButton(s,fn){document.querySelector(s)?.addEventListener('pointerdown',e=>{e.preventDefault();fn();});}
- bindHold(s,key){const b=document.querySelector(s);if(!b)return;const on=e=>{e.preventDefault();this.g.keys[key]=true;},off=()=>this.g.keys[key]=false;b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off);}
+export class TouchControls {
+  constructor(game) {
+    this.g = game;
+    this.root = document.querySelector("#touchControls");
+    this.pad = document.querySelector("#movePad");
+    this.knob = document.querySelector("#moveKnob");
+    this.look = document.querySelector("#lookZone");
+    if (!this.root || !this.pad) return;
+    this.root.hidden = false;
+    this.bindMove();
+    this.bindLook();
+    this.bindButton("#touchFire", () => game.player.shoot());
+    this.bindButton("#touchReload", () => game.player.reload());
+    this.bindButton("#touchLight", () => game.player.toggleLight());
+    this.bindButton("#touchUse", () => game.interaction.use());
+    this.bindHold("#touchRun", "ShiftLeft");
+  }
+
+  bindMove() {
+    let pointerId = null;
+    this.pad.addEventListener("pointerdown", event => {
+      pointerId = event.pointerId;
+      this.pad.setPointerCapture(pointerId);
+      this.move(event);
+    });
+    this.pad.addEventListener("pointermove", event => {
+      if (event.pointerId === pointerId) this.move(event);
+    });
+    const end = event => {
+      if (event.pointerId !== pointerId) return;
+      pointerId = null;
+      for (const key of ["KeyW", "KeyA", "KeyS", "KeyD"]) this.g.keys[key] = false;
+      this.knob.style.transform = "translate(-50%,-50%)";
+    };
+    this.pad.addEventListener("pointerup", end);
+    this.pad.addEventListener("pointercancel", end);
+  }
+
+  move(event) {
+    const rect = this.pad.getBoundingClientRect();
+    const dx = event.clientX - (rect.left + rect.width / 2);
+    const dy = event.clientY - (rect.top + rect.height / 2);
+    const limit = rect.width * 0.34;
+    const length = Math.hypot(dx, dy) || 1;
+    const x = dx / length * Math.min(limit, length);
+    const y = dy / length * Math.min(limit, length);
+    const nx = x / limit;
+    const ny = y / limit;
+    this.knob.style.transform = "translate(calc(-50% + " + x + "px),calc(-50% + " + y + "px))";
+    this.g.keys.KeyW = ny < -0.22;
+    this.g.keys.KeyS = ny > 0.22;
+    this.g.keys.KeyA = nx < -0.22;
+    this.g.keys.KeyD = nx > 0.22;
+  }
+
+  bindLook() {
+    let pointerId = null;
+    let x = 0;
+    let y = 0;
+    this.look?.addEventListener("pointerdown", event => {
+      if (event.target.closest("button") || event.target.closest("#movePad")) return;
+      pointerId = event.pointerId;
+      x = event.clientX;
+      y = event.clientY;
+      this.look.setPointerCapture(pointerId);
+    });
+    this.look?.addEventListener("pointermove", event => {
+      if (event.pointerId !== pointerId) return;
+      this.g.player.yaw -= (event.clientX - x) * 0.006;
+      this.g.player.pitch = Math.max(-1.35, Math.min(1.35,
+        this.g.player.pitch - (event.clientY - y) * 0.006));
+      x = event.clientX;
+      y = event.clientY;
+    });
+    const end = event => { if (event.pointerId === pointerId) pointerId = null; };
+    this.look?.addEventListener("pointerup", end);
+    this.look?.addEventListener("pointercancel", end);
+  }
+
+  bindButton(selector, callback) {
+    document.querySelector(selector)?.addEventListener("pointerdown", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      callback();
+    });
+  }
+
+  bindHold(selector, key) {
+    const button = document.querySelector(selector);
+    if (!button) return;
+    const on = event => {
+      event.preventDefault();
+      this.g.keys[key] = true;
+    };
+    const off = () => { this.g.keys[key] = false; };
+    button.addEventListener("pointerdown", on);
+    button.addEventListener("pointerup", off);
+    button.addEventListener("pointercancel", off);
+    button.addEventListener("pointerleave", off);
+  }
 }
