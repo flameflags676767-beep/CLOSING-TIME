@@ -8,8 +8,10 @@ const CHECKPOINTS = [
 ];
 
 const SCARE_ZONES = [
+  { id: "west-store", x: -22, z: -20, r: 3.8 },
   { id: "clothing", x: -11, z: -20, r: 4.1 },
   { id: "atrium", x: 0, z: -12, r: 3.2 },
+  { id: "toy-store", x: 0, z: -20, r: 3.8 },
   { id: "foodcourt", x: 11, z: -20, r: 4.1 },
   { id: "cinema", x: 22, z: -20, r: 4.1 }
 ];
